@@ -1,0 +1,12 @@
+{
+  "name": "مصادر Skadow",
+  "sources": [
+    {
+      "id": "rewayat",
+      "name": "نادي الروايات",
+      "version": 1,
+      "lang": "ar",
+      "file": "sources/rewayat.json"
+    }
+  ]
+}
