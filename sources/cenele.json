@@ -1,17 +1,29 @@
 {
   "id": "cenele",
   "name": "فضاء الروايات",
-  "version": 1,
+  "version": 2,
   "lang": "ar",
   "type": "html",
   "baseUrl": "https://cenele.com",
   "browse": {
     "url": "https://cenele.com/cont/page/{page}/?m_orderby=latest",
-    "searchUrl": "https://cenele.com/page/{page}/?s={query}&post_type=wp-manga",
+    "searchUrl": "https://cenele.com/?s={query}&post_type=wp-manga&page={page}",
     "list": "article.nhv-library-card, .c-tabs-item__content",
-    "slug": {"from": "a[href*=\"/cont/\"]@href", "regex": "/cont/([^/]+)/", "decode": true},
-    "title": [".nhv-library-card__title a", ".post-title a", "h3 a", "h2 a"],
-    "cover": ["img@src", "img@data-src"],
+    "slug": {
+      "from": "a[href*=\"/cont/\"]@href",
+      "regex": "/cont/([^/]+)/",
+      "decode": true
+    },
+    "title": [
+      ".nhv-library-card__title a",
+      ".post-title a",
+      "h3 a",
+      "h2 a"
+    ],
+    "cover": [
+      "img@src",
+      "img@data-src"
+    ],
     "next": "a.next.page-numbers, a.nextpostslink"
   },
   "details": {
@@ -24,22 +36,58 @@
   "chapters": {
     "request": {
       "url": "https://cenele.com/wp-admin/admin-ajax.php",
-      "body": "action=nhv_manga_single_chapters_page&nonce={nonce}&manga_id={postId}&volume=0&page={page}&per_page=50&order=asc",
+      "body": "action=nhv_manga_single_chapters_page&nonce={nonce}&manga_id={postId}&volume=-1&page={page}&per_page=100&order=asc",
       "vars": {
-        "nonce": {"url": "https://cenele.com/cont/{slug}/", "regex": "\"chaptersNonce\":\"([^\"]+)\""},
-        "postId": {"url": "https://cenele.com/cont/{slug}/", "regex": "\"postId\":\"(\\d+)\""}
+        "nonce": {
+          "url": "https://cenele.com/cont/{slug}/",
+          "regex": "\"chaptersNonce\":\"([^\"]+)\""
+        },
+        "postId": {
+          "url": "https://cenele.com/cont/{slug}/",
+          "regex": "\"postId\":\"(\\d+)\""
+        }
       },
       "html": "html",
       "hasMore": "has_more"
     },
     "list": "li.wp-manga-chapter",
-    "number": {"from": "a", "regex": "(\\d+)"},
+    "number": {
+      "from": "a",
+      "regex": "(\\d+)"
+    },
     "title": "a",
     "chapterUrl": "a@href"
   },
   "chapter": {
     "content": "auto",
-    "remove": [".adsbygoogle", "ins", "iframe"],
-    "title": ["#chapter-heading", "h1"]
+    "contentParentOf": ".reading-content input[id^=chapter-url-]",
+    "clean": true,
+    "antiCopy": {
+      "site": [
+        "فضاء الروايات",
+        "cenele.com"
+      ],
+      "phrases": [
+        "نص تمويهي",
+        "هذا تنبيه",
+        "تطبيق سارق",
+        "المصدر مسروق"
+      ]
+    },
+    "remove": [
+      ".adsbygoogle",
+      "ins",
+      "iframe",
+      "[data-nhv-reader-promo]"
+    ],
+    "title": [
+      "h3.chapter-name",
+      "#chapter-heading",
+      "h1"
+    ]
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    "Accept-Language": "ar,en;q=0.8"
   }
 }
