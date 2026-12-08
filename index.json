@@ -7,6 +7,13 @@
       "version": 1,
       "lang": "ar",
       "file": "sources/rewayat.json"
+    },
+    {
+      "id": "kolnovel",
+      "name": "ملوك الروايات",
+      "version": 1,
+      "lang": "ar",
+      "file": "sources/kolnovel.json"
     }
   ]
 }

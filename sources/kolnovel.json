@@ -1,0 +1,37 @@
+{
+  "id": "kolnovel",
+  "name": "ملوك الروايات",
+  "version": 1,
+  "lang": "ar",
+  "type": "html",
+  "baseUrl": "https://kolnovel.com",
+  "browse": {
+    "url": "https://kolnovel.com/series/page/{page}/?order=update",
+    "searchUrl": "https://kolnovel.com/?s={query}&post_type=series",
+    "list": "article.kol-series-archive__item",
+    "slug": {"from": "h3 a@href", "regex": "/series/([^/]+)/", "decode": true},
+    "title": "h3 a",
+    "cover": ".kol-series-archive__cover img@src"
+  },
+  "details": {
+    "url": "https://kolnovel.com/series/{slug}/",
+    "title": "h1.kol-series-editorial__title",
+    "cover": ".kol-series-editorial__cover img@src",
+    "description": ".kol-series-editorial__prose",
+    "status": ".kol-series-editorial__quick-fact--status dd"
+  },
+  "chapters": {
+    "url": "https://kolnovel.com/series/{slug}/?chapter_volume=__kol_all__&chapter_search=&chapter_order=newest&chapter_page={page}",
+    "paged": true,
+    "list": "ul[data-kol-chapter-volume-content] li.kol-series-chapter",
+    "number": ".kol-series-chapter__number@data-kol-chapter-number",
+    "title": ".kol-series-chapter__title-copy",
+    "chapterUrl": "a.kol-series-chapter__link@href",
+    "count": ".kol-series-editorial__section-count",
+    "reverse": true
+  },
+  "chapter": {
+    "content": "#kol_content",
+    "title": "h1.kol-chapter-context__title"
+  }
+}
