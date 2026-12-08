@@ -1,0 +1,45 @@
+{
+  "id": "cenele",
+  "name": "فضاء الروايات",
+  "version": 1,
+  "lang": "ar",
+  "type": "html",
+  "baseUrl": "https://cenele.com",
+  "browse": {
+    "url": "https://cenele.com/cont/page/{page}/?m_orderby=latest",
+    "searchUrl": "https://cenele.com/page/{page}/?s={query}&post_type=wp-manga",
+    "list": "article.nhv-library-card, .c-tabs-item__content",
+    "slug": {"from": "a[href*=\"/cont/\"]@href", "regex": "/cont/([^/]+)/", "decode": true},
+    "title": [".nhv-library-card__title a", ".post-title a", "h3 a", "h2 a"],
+    "cover": ["img@src", "img@data-src"],
+    "next": "a.next.page-numbers, a.nextpostslink"
+  },
+  "details": {
+    "url": "https://cenele.com/cont/{slug}/",
+    "title": "h1.nhv-novel-title",
+    "cover": ".nhv-novel-cover img@src",
+    "description": ".nhv-novel-synopsis",
+    "status": ".nhv-novel-status strong"
+  },
+  "chapters": {
+    "request": {
+      "url": "https://cenele.com/wp-admin/admin-ajax.php",
+      "body": "action=nhv_manga_single_chapters_page&nonce={nonce}&manga_id={postId}&volume=0&page={page}&per_page=50&order=asc",
+      "vars": {
+        "nonce": {"url": "https://cenele.com/cont/{slug}/", "regex": "\"chaptersNonce\":\"([^\"]+)\""},
+        "postId": {"url": "https://cenele.com/cont/{slug}/", "regex": "\"postId\":\"(\\d+)\""}
+      },
+      "html": "html",
+      "hasMore": "has_more"
+    },
+    "list": "li.wp-manga-chapter",
+    "number": {"from": "a", "regex": "(\\d+)"},
+    "title": "a",
+    "chapterUrl": "a@href"
+  },
+  "chapter": {
+    "content": "auto",
+    "remove": [".adsbygoogle", "ins", "iframe"],
+    "title": ["#chapter-heading", "h1"]
+  }
+}
