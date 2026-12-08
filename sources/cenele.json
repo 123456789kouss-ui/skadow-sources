@@ -1,7 +1,7 @@
 {
   "id": "cenele",
   "name": "فضاء الروايات",
-  "version": 2,
+  "version": 3,
   "lang": "ar",
   "type": "html",
   "baseUrl": "https://cenele.com",
@@ -87,7 +87,7 @@
     ]
   },
   "headers": {
-    "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "ar,en;q=0.8"
   }
 }
