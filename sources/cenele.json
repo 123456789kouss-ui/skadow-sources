@@ -1,7 +1,7 @@
 {
   "id": "cenele",
   "name": "فضاء الروايات",
-  "version": 3,
+  "version": 4,
   "lang": "ar",
   "type": "html",
   "baseUrl": "https://cenele.com",
@@ -31,7 +31,11 @@
     "title": "h1.nhv-novel-title",
     "cover": ".nhv-novel-cover img@src",
     "description": ".nhv-novel-synopsis",
-    "status": ".nhv-novel-status strong"
+    "status": ".nhv-novel-status strong",
+    "chapterCount": {
+      "from": ".nhv-novel-chapters-list li.wp-manga-chapter a",
+      "regex": "(\\d+)"
+    }
   },
   "chapters": {
     "request": {
