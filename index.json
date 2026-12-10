@@ -21,6 +21,13 @@
       "version": 1,
       "lang": "ar",
       "file": "sources/cenele.json"
+    },
+    {
+      "id": "sunovels",
+      "name": "شمس الروايات",
+      "version": 1,
+      "lang": "ar",
+      "file": "sources/sunovels.json"
     }
   ]
 }
