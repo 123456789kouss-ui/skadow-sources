@@ -1,25 +1,42 @@
 {
   "id": "sunovels",
   "name": "Sunovels",
-  "version": 1,
+  "version": 2,
   "language": "ar",
   "type": "html",
   "baseUrl": "https://sunovels.com",
-  "headers": {"Accept": "text/html,application/xhtml+xml", "Accept-Language": "ar,en;q=0.8"},
+  "headers": {
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "ar,en;q=0.8"
+  },
   "browse": {
     "url": "https://sunovels.com/library?page={page}",
     "searchUrl": "https://sunovels.com/search?title={query}&page={page}",
     "list": "ul.grid-list li.list-item > a[href^=\"/novel/\"]",
-    "slug": {"from": "@href", "regex": "/novel/([^/?#]+)", "decode": true},
-    "title": "h4"
+    "slug": {
+      "from": "@href",
+      "regex": "/novel/([^/?#]+)",
+      "decode": true
+    },
+    "title": "h4",
+    "coverMap": {
+      "regex": "\"href\":\"/novel/([^\"]+)\",\"children\":\\[\\[\"\\$\",\"\\$L\\w+\",null,\\{\"src\":\"([^\"]+)\""
+    }
   },
   "details": {
     "url": "https://sunovels.com/novel/{slug}",
-    "title": [".novel-header .main-head h3", ".novel-header .main-head h1", "h1"],
+    "title": [
+      ".novel-header .main-head h3",
+      ".novel-header .main-head h1",
+      "h1"
+    ],
     "cover": ".novel-header figure.cover img@src",
     "description": ".info-section .description",
     "status": ".header-stats span:contains(الحالة) strong",
-    "chapterCount": {"from": ".header-stats", "regex": "(\\d+)\\s*الفصول"}
+    "chapterCount": {
+      "from": ".header-stats",
+      "regex": "(\\d+)\\s*الفصول"
+    }
   },
   "chapters": {
     "url": "https://sunovels.com/novel/{slug}?activeTab=chapters&page={page}&sort=asc",
@@ -35,6 +52,16 @@
     "content": "div.chapter-content",
     "title": ".chapter-header .titles h2",
     "clean": true,
-    "remove": [".d-none", "[hidden]", "[aria-hidden=true]", "script", "style", "iframe", "noscript", "form", "button"]
+    "remove": [
+      ".d-none",
+      "[hidden]",
+      "[aria-hidden=true]",
+      "script",
+      "style",
+      "iframe",
+      "noscript",
+      "form",
+      "button"
+    ]
   }
 }
