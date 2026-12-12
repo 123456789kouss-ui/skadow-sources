@@ -1,7 +1,7 @@
 {
   "id": "cenele",
   "name": "فضاء الروايات",
-  "version": 4,
+  "version": 5,
   "lang": "ar",
   "type": "html",
   "baseUrl": "https://cenele.com",
@@ -82,7 +82,11 @@
       ".adsbygoogle",
       "ins",
       "iframe",
-      "[data-nhv-reader-promo]"
+      "[data-nhv-reader-promo]",
+      "aside",
+      ".nhv-reader-store-promo",
+      ".nhv-reading-chapter-head",
+      "script"
     ],
     "title": [
       "h3.chapter-name",
